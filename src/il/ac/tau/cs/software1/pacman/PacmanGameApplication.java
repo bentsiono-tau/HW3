@@ -30,12 +30,9 @@ public class PacmanGameApplication implements IGameLogic {
 		// Read scene
 		objects = PacmanSceneReader.readScene("resources/scenes/second.txt");
 		
-		// Try it (after Question 13): replace this loop by a single call to GameObjects.findAll
-		for (PacmanGameObject obj : objects)
-			if (obj instanceof PacmanPlayer) {
-				player = (PacmanPlayer)obj;
-				break;
-			}
+		// Try it (after Question 13): the instanceof + cast loop, replaced by one call.
+		// findAll returns a List<PacmanPlayer>, so no cast is needed.
+		player = GameObjects.findAll(objects, PacmanPlayer.class).get(0);
 	}
 	
 	public void handleInput(EInputType input) {

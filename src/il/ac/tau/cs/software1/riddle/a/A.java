@@ -13,6 +13,8 @@ public class A {
 
 	public void printA() {
 		System.out.println("A1");
+		// B.getI() is private, but getIPlus() is public and returns i + 1
+		System.out.println(b.getIPlus() - 1);
 		System.out.println("A2");
 	}
 }

@@ -13,15 +13,20 @@ public class A {
 	}
 
 	public static void printA(B b) {
-		/* complete */
+		// The constructor B(B other, String s) is public and calls other.methodC(s),
+		// which prints other.s1. The new object itself is thrown away.
+		new B(b, "");
 	}
 
 	public void printA2() {
-		/* complete */ 
+		// The static method B.foo is public and calls b.methodD(), which prints s2
+		B.foo(this.b);
 	}
 
 	public static void printA3(A a) {
-		/* complete */
+		// a.b is private to A, but we are inside A, so we may read it.
+		// methodB prints this.s3 and ignores its argument.
+		a.b.methodB(null);
 	}
 	
 }
